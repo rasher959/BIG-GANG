@@ -60,30 +60,58 @@ navigationLinks.forEach(link => {
 });
 
 
+
+ 
 // КНОПКА СМОТРЕТЬ КАТАЛОГ
 
 const catalogButton = document.querySelector(".catalog-button");
 const catalogSection = document.querySelector("#catalog");
 
 if (catalogButton && catalogSection) {
+    let scrollFrame = null;
+
     catalogButton.addEventListener("click", () => {
+        if (scrollFrame) {
+            cancelAnimationFrame(scrollFrame);
+        }
 
-        showTransition();
+        const startY = window.scrollY;
+        const targetY =
+            catalogSection.getBoundingClientRect().top + window.scrollY;
 
-        setTimeout(() => {
-            catalogSection.scrollIntoView({
-                behavior: "smooth"
-            });
+        const distance = targetY - startY;
+        const duration = 1000;
 
-            setTimeout(() => {
-                hideTransition();
-            }, 500);
+        let startTime = null;
 
-        }, 1500);
+        function smoothScroll(timestamp) {
+            if (startTime === null) {
+                startTime = timestamp;
+            }
 
+            const progress = Math.min(
+                (timestamp - startTime) / duration,
+                1
+            );
+
+            // Плавный разгон и торможение
+            const easing = 0.5 - Math.cos(progress * Math.PI) / 2;
+
+            window.scrollTo(
+                0,
+                startY + distance * easing
+            );
+
+            if (progress < 1) {
+                scrollFrame = requestAnimationFrame(smoothScroll);
+            } else {
+                scrollFrame = null;
+            }
+        }
+
+        scrollFrame = requestAnimationFrame(smoothScroll);
     });
 }
-
 
 
 

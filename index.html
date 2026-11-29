@@ -5,8 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BIG GANG</title>
     <link rel="stylesheet" href="style.css">
+    <script>
+    try {
+        if (!sessionStorage.getItem("bigGangLoaderShown")) {
+            sessionStorage.setItem("bigGangLoaderShown", "true");
+
+            document.documentElement.classList.add(
+                "show-site-loader"
+            );
+        }
+    } catch (error) {}
+</script>
 </head>
 <body>
+
+    <!-- ЭКРАН ПЕРВОЙ ЗАГРУЗКИ -->
+
+<div class="site-loader" id="site-loader">
+    <div class="site-loader-content">
+
+        <div class="site-loader-logo">
+            BIG GANG
+        </div>
+
+        <div class="site-loader-bar">
+            <span></span>
+        </div>
+
+        <p>LOADING EXPERIENCE</p>
+
+    </div>
+</div>
 
     <div class="transition-screen">
     <div class="transition-logo">BIG GANG</div>
@@ -180,6 +209,7 @@
     </div>
 </div>
 
+<script src="loading.js"></script>
 <script src="notifications.js"></script>
 <script src="script.js"></script>
 

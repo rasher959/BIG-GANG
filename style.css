@@ -1263,3 +1263,133 @@ p {
         transform: translateY(0);
     }
 }
+
+
+
+/* ПЕРВЫЙ ЭКРАН ЗАГРУЗКИ BIG GANG */
+
+.site-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #050505;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.7s ease,
+        visibility 0s linear 0.7s;
+}
+
+/* ПОКАЗ ЗАСТАВКИ */
+
+html.show-site-loader .site-loader {
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.7s ease,
+        visibility 0s;
+}
+
+/* ПЛАВНОЕ ИСЧЕЗНОВЕНИЕ */
+
+.site-loader.is-hiding {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* СОДЕРЖИМОЕ ЗАСТАВКИ */
+
+.site-loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+
+    text-align: center;
+}
+
+/* 3D ЛОГОТИП */
+
+.site-loader-logo {
+    color: #ff0033;
+
+    font-size: clamp(45px, 10vw, 100px);
+    font-weight: 900;
+    letter-spacing: 5px;
+
+    text-shadow:
+        1px 1px 0 #990020,
+        2px 2px 0 #80001a,
+        3px 3px 0 #660015,
+        4px 4px 0 #4d0010,
+        0 0 25px rgba(255, 0, 51, 0.8),
+        0 0 50px rgba(255, 0, 51, 0.4);
+
+    transform-style: preserve-3d;
+
+    animation: siteLoaderSpin 2.8s linear infinite;
+}
+
+@keyframes siteLoaderSpin {
+    from {
+        transform: perspective(800px) rotateY(0deg);
+    }
+
+    to {
+        transform: perspective(800px) rotateY(360deg);
+    }
+}
+
+/* ПОЛОСКА ЗАГРУЗКИ */
+
+.site-loader-bar {
+    width: 180px;
+    height: 2px;
+
+    overflow: hidden;
+
+    background: #292929;
+}
+
+.site-loader-bar span {
+    display: block;
+
+    width: 40%;
+    height: 100%;
+
+    background: #ff0033;
+    box-shadow: 0 0 12px #ff0033;
+
+    animation: siteLoaderProgress 1.3s ease-in-out infinite;
+}
+
+@keyframes siteLoaderProgress {
+    from {
+        transform: translateX(-110%);
+    }
+
+    to {
+        transform: translateX(350%);
+    }
+}
+
+/* НАДПИСЬ ПОД ЛОГОТИПОМ */
+
+.site-loader-content p {
+    margin: 0;
+
+    color: #777777;
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
