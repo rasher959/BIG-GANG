@@ -90,20 +90,29 @@ function renderCart() {
     checkoutButton.disabled = cartItems.length === 0;
 }
 
+
 // УДАЛЕНИЕ ТОВАРА
 
 cartContainer.addEventListener("click", event => {
+
     const button = event.target.closest(".cart-remove");
 
     if (!button) return;
 
     const index = Number(button.dataset.removeIndex);
+    const removedItem = cartItems[index];
+
+    if (!removedItem) return;
 
     cartItems.splice(index, 1);
 
     saveCart();
     renderCart();
+
+    showNotification(`Удалено: ${removedItem.name || "Товар"}`);
+
 });
+
 
 // ОКНО ОФОРМЛЕНИЯ ЗАКАЗА
 
@@ -180,6 +189,7 @@ checkoutForm.addEventListener("submit", event => {
 
     saveCart();
     renderCart();
+    showNotification("Заказ успешно создан");
 });
 
 // ВОЗВРАТ В МАГАЗИН

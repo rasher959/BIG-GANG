@@ -450,27 +450,62 @@ if (cartCount) {
 }
 }
 
+
 // ДОБАВЛЕНИЕ В КОРЗИНУ
+
 addToCartButton.addEventListener("click", () => {
+
     if (!selectedSize) {
         modalMessage.textContent = "СНАЧАЛА ВЫБЕРИ РАЗМЕР";
+
+        showNotification("Сначала выбери размер", "error");
+
         return;
     }
 
-   cartItems.push({
-    productId: activeProduct.id,
-    size: selectedSize,
-    brand: activeProduct.brand,
-    name: activeProduct.name,
-    image: activeProduct.image,
-    price: activeProduct.price
-});
+    cartItems.push({
+        productId: activeProduct.id,
+        size: selectedSize,
+        brand: activeProduct.brand,
+        name: activeProduct.name,
+        image: activeProduct.image,
+        price: activeProduct.price
+    });
 
-saveCart();
+    saveCart();
 
     renderCart();
     closeProductModal();
+
+    showNotification(
+        `${activeProduct.brand} ${activeProduct.name} добавлен в корзину`
+    );
+
 });
+
+
+// УДАЛЕНИЕ ИЗ КОРЗИНЫ
+
+cartContainer.addEventListener("click", event => {
+
+    const button = event.target.closest(".cart-remove");
+
+    if (!button) return;
+
+    const index = Number(button.dataset.removeIndex);
+    const removedItem = cartItems[index];
+
+    if (!removedItem) return;
+
+    cartItems.splice(index, 1);
+
+    saveCart();
+    renderCart();
+
+    showNotification(`Удалено: ${removedItem.name || "Товар"}`);
+
+});
+
 
 // УДАЛЕНИЕ ИЗ КОРЗИНЫ
 cartContainer.addEventListener("click", event => {
@@ -567,6 +602,7 @@ checkoutForm.addEventListener("submit", event => {
     cartItems.length = 0;
     saveCart();
     renderCart();
+    showNotification("Заказ успешно создан");
 });
 
 // ВОЗВРАТ В МАГАЗИН

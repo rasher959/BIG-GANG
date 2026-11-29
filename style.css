@@ -1184,3 +1184,82 @@ p {
         padding: 16px 24px;
     }
 }
+
+
+
+
+/* УВЕДОМЛЕНИЯ BIG GANG */
+
+.site-notification {
+    position: fixed;
+    top: 105px;
+    right: 25px;
+    z-index: 2000;
+
+    width: max-content;
+    max-width: min(380px, calc(100% - 40px));
+
+    padding: 18px 22px 18px 52px;
+
+    background: #111111;
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 0, 51, 0.5);
+    border-left: 4px solid #ff0033;
+
+    box-shadow: 0 12px 35px rgba(255, 0, 51, 0.15);
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    text-transform: uppercase;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(30px);
+
+    transition: 0.3s ease;
+    pointer-events: none;
+}
+
+.site-notification::before {
+    content: "✓";
+
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #ff0033;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.site-notification.error::before {
+    content: "!";
+}
+
+.site-notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* УВЕДОМЛЕНИЯ НА ТЕЛЕФОНЕ */
+
+@media (max-width: 600px) {
+    .site-notification {
+        top: 95px;
+        left: 15px;
+        right: 15px;
+        width: auto;
+        max-width: none;
+        text-align: center;
+        transform: translateY(-20px);
+    }
+
+    .site-notification.show {
+        transform: translateY(0);
+    }
+}
