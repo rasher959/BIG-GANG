@@ -1393,3 +1393,247 @@ html.show-site-loader .site-loader {
     font-weight: bold;
     letter-spacing: 5px;
 }
+
+
+/* КРАСИВАЯ ПУСТАЯ КОРЗИНА BIG GANG */
+
+.cart-empty-state {
+    position: relative;
+
+    width: 100%;
+    min-height: 430px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 45px 20px;
+
+    overflow: hidden;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255, 0, 51, 0.12),
+            transparent 65%
+        ),
+        #0b0b0b;
+
+    border: 1px solid #292929;
+
+    animation: emptyCartAppear 0.7s ease both;
+}
+
+.cart-empty-state::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: 100px;
+    height: 2px;
+
+    background: #ff0033;
+    box-shadow: 0 0 20px #ff0033;
+
+    transform: translateX(-50%);
+}
+
+/* ДЕКОРАТИВНЫЙ ЭЛЕМЕНТ */
+
+.empty-cart-art {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 150px;
+    height: 135px;
+
+    margin-bottom: 20px;
+}
+
+.empty-cart-orbit {
+    position: absolute;
+
+    width: 115px;
+    height: 115px;
+
+    border: 1px solid rgba(255, 0, 51, 0.4);
+    border-radius: 50%;
+
+    animation: emptyCartOrbit 12s linear infinite;
+}
+
+.empty-cart-icon {
+    position: relative;
+    z-index: 1;
+
+    width: 85px;
+    height: 85px;
+
+    fill: none;
+    stroke: #ff0033;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter: drop-shadow(0 0 12px rgba(255, 0, 51, 0.5));
+}
+
+.empty-cart-spark {
+    position: absolute;
+
+    color: #ff0033;
+    font-weight: bold;
+
+    text-shadow: 0 0 12px #ff0033;
+}
+
+.spark-one {
+    top: 12px;
+    right: 4px;
+    font-size: 24px;
+}
+
+.spark-two {
+    bottom: 12px;
+    left: 5px;
+    font-size: 19px;
+}
+
+/* ТЕКСТ */
+
+.empty-cart-kicker {
+    margin: 0 0 15px;
+
+    color: #777;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.cart-empty-state h3 {
+    margin: 0;
+
+    color: white;
+
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.cart-empty-state h3 span {
+    color: #ff0033;
+    text-shadow: 0 0 20px rgba(255, 0, 51, 0.3);
+}
+
+.empty-cart-text {
+    max-width: 420px;
+
+    margin: 18px 0 28px;
+
+    color: #888;
+    font-size: 11px;
+    line-height: 1.9;
+    letter-spacing: 2px;
+}
+
+/* КНОПКА В КАТАЛОГ */
+
+.empty-cart-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    padding: 17px 30px;
+
+    color: white;
+    background: #e00000;
+
+    border: 1px solid #ff0033;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.empty-cart-button:hover {
+    background: #ff0033;
+    box-shadow: 0 0 30px rgba(255, 0, 51, 0.4);
+}
+
+.empty-cart-button span {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.empty-cart-button:hover span {
+    transform: translate(4px, -4px);
+}
+
+/* АНИМАЦИИ */
+
+@keyframes emptyCartAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes emptyCartOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ТЕЛЕФОНЫ */
+
+@media (max-width: 600px) {
+    .cart-empty-state {
+        min-height: 390px;
+        padding: 35px 15px;
+    }
+
+    .empty-cart-art {
+        transform: scale(0.9);
+        margin-bottom: 12px;
+    }
+
+    .empty-cart-kicker {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .cart-empty-state h3 {
+        font-size: 30px;
+    }
+
+    .empty-cart-text {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .empty-cart-button {
+        padding: 15px 24px;
+    }
+}

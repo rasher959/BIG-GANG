@@ -25,6 +25,8 @@ const cartContainer = document.querySelector("#cart-items");
 const cartTotal = document.querySelector("#cart-total");
 const cartCount = document.querySelector("#cart-count");
 const checkoutButton = document.querySelector("#checkout-button");
+const cartSummary = document.querySelector(".cart-summary");
+const backToCatalog = document.querySelector(".back-to-catalog");
 
 // ФОРМАТИРОВАНИЕ ЦЕНЫ
 
@@ -41,12 +43,47 @@ function saveCart() {
     );
 }
 
-// ОТОБРАЖЕНИЕ ТОВАРОВ
+
+ // ОТОБРАЖЕНИЕ ТОВАРОВ
 
 function renderCart() {
-    if (cartItems.length === 0) {
-        cartContainer.innerHTML =
-            '<p class="cart-empty">КОРЗИНА ПОКА ПУСТА</p>';
+    const isEmpty = cartItems.length === 0;
+
+    if (isEmpty) {
+        cartContainer.innerHTML = `
+            <div class="cart-empty-state">
+
+                <div class="empty-cart-art">
+                    <span class="empty-cart-orbit"></span>
+                    <span class="empty-cart-spark spark-one">+</span>
+                    <span class="empty-cart-spark spark-two">✦</span>
+
+                    <svg class="empty-cart-icon" viewBox="0 0 100 100">
+                        <path d="M25 35 H75 L81 88 H19 Z"/>
+                        <path d="M36 36 V29 A14 14 0 0 1 64 29 V36"/>
+                        <path d="M38 61 H62"/>
+                    </svg>
+                </div>
+
+                <p class="empty-cart-kicker">
+                    BIG GANG / YOUR SELECTION
+                </p>
+
+                <h3>
+                    ТУТ ПОКА <span>ПУСТО</span>
+                </h3>
+
+                <p class="empty-cart-text">
+                    ТВОЙ СЛЕДУЮЩИЙ ЛЮБИМЫЙ ОБРАЗ
+                    ЖДЁТ ТЕБЯ В КАТАЛОГЕ.
+                </p>
+
+                <a href="index.html#catalog" class="empty-cart-button">
+                    В КАТАЛОГ <span>↗</span>
+                </a>
+
+            </div>
+        `;
     } else {
         cartContainer.innerHTML = cartItems.map((item, index) => `
             <div class="cart-item">
@@ -78,17 +115,21 @@ function renderCart() {
         `).join("");
     }
 
+    // СКРЫВАЕМ ИЛИ ПОКАЗЫВАЕМ ИТОГИ И ССЫЛКУ НАЗАД
+
+    cartSummary.style.display = isEmpty ? "none" : "";
+    backToCatalog.style.display = isEmpty ? "none" : "";
+
     const total = cartItems.reduce(
         (sum, item) => sum + Number(item.price || 0),
         0
     );
 
     cartTotal.textContent = formatPrice(total);
-
     cartCount.textContent = cartItems.length;
-
-    checkoutButton.disabled = cartItems.length === 0;
+    checkoutButton.disabled = isEmpty;
 }
+
 
 
 // УДАЛЕНИЕ ТОВАРА
@@ -204,7 +245,6 @@ finishOrderButton.addEventListener("click", () => {
 renderCart();
 
 
-
 // ПЕРЕХОД ИЗ КОРЗИНЫ В КАТАЛОГ С АНИМАЦИЕЙ
 
 const pageTransitionScreen = document.querySelector(".transition-screen");
@@ -214,18 +254,22 @@ function showPageTransition() {
     pageTransitionScreen.style.visibility = "visible";
 }
 
-document.querySelectorAll(
-    'a[href="index.html"], a[href^="index.html#"]'
-).forEach(link => {
-    link.addEventListener("click", event => {
-        event.preventDefault();
+document.addEventListener("click", event => {
 
-        const destination = link.getAttribute("href");
+    const link = event.target.closest(
+        'a[href="index.html"], a[href^="index.html#"]'
+    );
 
-        showPageTransition();
+    if (!link) return;
 
-        setTimeout(() => {
-            window.location.href = destination;
-        }, 1500);
-    });
+    event.preventDefault();
+
+    const destination = link.getAttribute("href");
+
+    showPageTransition();
+
+    setTimeout(() => {
+        window.location.href = destination;
+    }, 1500);
+
 });
