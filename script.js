@@ -378,9 +378,16 @@ function closeProductModal() {
     document.body.style.overflow = "";
 }
 
-// НАЖАТИЕ НА КНОПКУ СМОТРЕТЬ
+
+// ОТКРЫТИЕ ТОВАРА ПРИ НАЖАТИИ НА ЛЮБУЮ ЧАСТЬ КАРТОЧКИ
+
 productsList.addEventListener("click", event => {
-    const button = event.target.closest(".product-button");
+
+    const card = event.target.closest(".product-card");
+
+    if (!card) return;
+
+    const button = card.querySelector(".product-button");
 
     if (!button) return;
 
@@ -391,7 +398,9 @@ productsList.addEventListener("click", event => {
     if (product) {
         openProduct(product);
     }
+
 });
+
 
 // ЗАКРЫТИЕ ПО КРЕСТИКУ ИЛИ ФОНУ
 productModal.addEventListener("click", event => {
