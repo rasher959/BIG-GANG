@@ -648,3 +648,358 @@ finishOrderButton.addEventListener("click", () => {
     closeCheckoutModal();
 });
 
+
+/* =========================================
+   РЕГИСТРАЦИЯ И АВТОРИЗАЦИЯ BIG GANG
+========================================= */
+
+const AUTH_USERS_KEY = "bigGangUsers";
+const AUTH_CURRENT_KEY = "bigGangCurrentUser";
+
+// ЭЛЕМЕНТЫ ОКНА
+
+const authModal = document.querySelector("#auth-modal");
+const authForm = document.querySelector("#auth-form");
+
+const authLoginButton = document.querySelector("#auth-login-button");
+const authRegisterButton = document.querySelector("#auth-register-button");
+const authLogoutButton = document.querySelector("#auth-logout-button");
+
+const authUserName = document.querySelector("#auth-user-name");
+
+const authModalTitle = document.querySelector("#auth-modal-title");
+const authNameField = document.querySelector("#auth-name-field");
+const authNameInput = document.querySelector("#auth-name");
+const authEmailInput = document.querySelector("#auth-email");
+const authPasswordInput = document.querySelector("#auth-password");
+
+const authMessage = document.querySelector("#auth-message");
+const authSubmitButton = document.querySelector("#auth-submit");
+const authSwitchButton = document.querySelector("#auth-switch-button");
+
+let authMode = "login";
+
+// ПОЛУЧЕНИЕ СПИСКА ПОЛЬЗОВАТЕЛЕЙ
+
+function getAuthUsers() {
+    try {
+        const users = JSON.parse(
+            localStorage.getItem(AUTH_USERS_KEY) || "[]"
+        );
+
+        return Array.isArray(users) ? users : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+// СОХРАНЕНИЕ ПАРОЛЯ В ВИДЕ SHA-256 ХЕША
+
+async function hashAuthPassword(password, salt) {
+    if (!crypto.subtle) {
+        throw new Error("Браузер не поддерживает безопасное хеширование");
+    }
+
+    const data = new TextEncoder().encode(salt + ":" + password);
+
+    const hash = await crypto.subtle.digest("SHA-256", data);
+
+    return Array.from(new Uint8Array(hash))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+// СОЗДАНИЕ СЛУЧАЙНОЙ СОЛИ
+
+function createAuthSalt() {
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+
+    return Array.from(bytes)
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+// ТЕКУЩИЙ ПОЛЬЗОВАТЕЛЬ
+
+function getCurrentAuthUser() {
+    try {
+        return JSON.parse(
+            localStorage.getItem(AUTH_CURRENT_KEY) || "null"
+        );
+    } catch (error) {
+        return null;
+    }
+}
+
+// ОБНОВЛЕНИЕ ШАПКИ
+
+function updateAuthHeader() {
+    const user = getCurrentAuthUser();
+
+    if (user && user.name) {
+        authLoginButton.hidden = true;
+        authRegisterButton.hidden = true;
+
+        authUserName.hidden = false;
+        authUserName.textContent = "ПРИВЕТ, " + user.name;
+
+        authLogoutButton.hidden = false;
+    } else {
+        authLoginButton.hidden = false;
+        authRegisterButton.hidden = false;
+
+        authUserName.hidden = true;
+        authLogoutButton.hidden = true;
+    }
+}
+
+// ОТКРЫТИЕ ОКНА
+
+function openAuthModal(mode) {
+    authMode = mode;
+
+    authModal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    authForm.reset();
+    authMessage.textContent = "";
+
+    const isRegister = authMode === "register";
+
+    authModalTitle.textContent = isRegister
+        ? "РЕГИСТРАЦИЯ"
+        : "ВХОД";
+
+    authSubmitButton.textContent = isRegister
+        ? "СОЗДАТЬ АККАУНТ"
+        : "ВОЙТИ";
+
+    authNameField.hidden = !isRegister;
+    authNameInput.required = isRegister;
+}
+
+// ЗАКРЫТИЕ ОКНА АВТОРИЗАЦИИ
+
+function closeAuthModal() {
+    authModal.hidden = true;
+    document.body.style.overflow = "";
+
+    authForm.reset();
+    authMessage.textContent = "";
+
+    closeProfileDropdown();
+}
+
+
+// МЕНЮ ПРОФИЛЯ
+
+const profileMenuToggle = document.querySelector("#profile-menu-toggle");
+const profileDropdown = document.querySelector("#profile-dropdown");
+
+// ЗАКРЫТИЕ МЕНЮ
+
+function closeProfileDropdown() {
+    profileDropdown.hidden = true;
+    profileMenuToggle.setAttribute("aria-expanded", "false");
+}
+
+// ОТКРЫТИЕ И ЗАКРЫТИЕ ПО ЧЕЛОВЕЧКУ
+
+profileMenuToggle.addEventListener("click", () => {
+    const isOpening = profileDropdown.hidden;
+
+    profileDropdown.hidden = !isOpening;
+
+    profileMenuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpening)
+    );
+});
+
+// ЗАКРЫТИЕ ПРИ НАЖАТИИ ВНЕ МЕНЮ
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".profile-menu")) {
+        closeProfileDropdown();
+    }
+});
+
+// КНОПКА ВХОДА
+
+authLoginButton.addEventListener("click", () => {
+    closeProfileDropdown();
+    openAuthModal("login");
+});
+
+// КНОПКА РЕГИСТРАЦИИ
+
+authRegisterButton.addEventListener("click", () => {
+    closeProfileDropdown();
+    openAuthModal("register");
+});
+
+// ПЕРЕКЛЮЧЕНИЕ МЕЖДУ ВХОДОМ И РЕГИСТРАЦИЕЙ
+
+authSwitchButton.addEventListener("click", () => {
+    openAuthModal(
+        authMode === "login" ? "register" : "login"
+    );
+});
+
+// ЗАКРЫТИЕ ПО КРЕСТИКУ И ФОНУ
+
+document.querySelectorAll("[data-close-auth]").forEach(button => {
+    button.addEventListener("click", event => {
+        event.preventDefault();
+        closeAuthModal();
+    });
+});
+
+// ЗАКРЫТИЕ ВСЕХ МЕНЮ ПО ESC
+
+document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+
+    if (!authModal.hidden) {
+        closeAuthModal();
+    }
+
+    if (!profileDropdown.hidden) {
+        closeProfileDropdown();
+    }
+});
+
+// РЕГИСТРАЦИЯ И ВХОД
+
+authForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const email = authEmailInput.value.trim().toLowerCase();
+    const password = authPasswordInput.value;
+
+    authMessage.textContent = "";
+    authSubmitButton.disabled = true;
+
+    try {
+        const users = getAuthUsers();
+
+        // РЕГИСТРАЦИЯ
+
+        if (authMode === "register") {
+            const name = authNameInput.value.trim();
+
+            if (name.length < 2) {
+                authMessage.textContent = "ВВЕДИ ИМЯ (МИНИМУМ 2 СИМВОЛА)";
+                return;
+            }
+
+            if (password.length < 6) {
+                authMessage.textContent =
+                    "ПАРОЛЬ ДОЛЖЕН БЫТЬ НЕ КОРОЧЕ 6 СИМВОЛОВ";
+                return;
+            }
+
+            const existingUser = users.find(
+                user => user.email === email
+            );
+
+            if (existingUser) {
+                authMessage.textContent =
+                    "АККАУНТ С ТАКОЙ ПОЧТОЙ УЖЕ СУЩЕСТВУЕТ";
+                return;
+            }
+
+            const salt = createAuthSalt();
+            const passwordHash = await hashAuthPassword(
+                password,
+                salt
+            );
+
+            const newUser = {
+                name: name,
+                email: email,
+                salt: salt,
+                passwordHash: passwordHash
+            };
+
+            users.push(newUser);
+
+            localStorage.setItem(
+                AUTH_USERS_KEY,
+                JSON.stringify(users)
+            );
+
+            localStorage.setItem(
+                AUTH_CURRENT_KEY,
+                JSON.stringify({
+                    name: name,
+                    email: email
+                })
+            );
+
+            updateAuthHeader();
+            closeAuthModal();
+
+            showNotification("АККАУНТ УСПЕШНО СОЗДАН");
+
+            return;
+        }
+
+        // АВТОРИЗАЦИЯ
+
+        const user = users.find(
+            item => item.email === email
+        );
+
+        if (!user) {
+            authMessage.textContent = "АККАУНТ НЕ НАЙДЕН";
+            return;
+        }
+
+        const enteredHash = await hashAuthPassword(
+            password,
+            user.salt
+        );
+
+        if (enteredHash !== user.passwordHash) {
+            authMessage.textContent = "НЕВЕРНЫЙ ПАРОЛЬ";
+            return;
+        }
+
+        localStorage.setItem(
+            AUTH_CURRENT_KEY,
+            JSON.stringify({
+                name: user.name,
+                email: user.email
+            })
+        );
+
+        updateAuthHeader();
+        closeAuthModal();
+
+        showNotification("ВЫ УСПЕШНО ВОШЛИ В АККАУНТ");
+
+    } catch (error) {
+        console.error("Ошибка авторизации:", error);
+
+        authMessage.textContent =
+            "НЕ УДАЛОСЬ ВЫПОЛНИТЬ ОПЕРАЦИЮ. ПОПРОБУЙ ЕЩЁ РАЗ.";
+    } finally {
+        authSubmitButton.disabled = false;
+    }
+});
+
+// ВЫХОД ИЗ АККАУНТА
+
+authLogoutButton.addEventListener("click", () => {
+    localStorage.removeItem(AUTH_CURRENT_KEY);
+
+    updateAuthHeader();
+    closeProfileDropdown();
+
+    showNotification("ВЫ ВЫШЛИ ИЗ АККАУНТА");
+});
+
+// ПРОВЕРКА СОХРАНЁННОГО АККАУНТА ПРИ ЗАГРУЗКЕ
+
+updateAuthHeader();
