@@ -256,18 +256,81 @@ const products = [
     }
 ];
 
-// ВЫВОД ТОВАРОВ НА СТРАНИЦУ
+
+/* =================================
+   ПОИСК И СОРТИРОВКА ТОВАРОВ
+================================= */
 
 const productsList = document.querySelector("#products-list");
+const productSearch = document.querySelector("#product-search");
+const productSort = document.querySelector("#product-sort");
 
-if (productsList) {
-    productsList.innerHTML = products.map((product, index) => {
+// ОТОБРАЖЕНИЕ ТОВАРОВ
+
+function renderProducts() {
+    if (!productsList) return;
+
+    const searchQuery = productSearch
+        ? productSearch.value.trim().toLowerCase()
+        : "";
+
+    const sortOrder = productSort
+        ? productSort.value
+        : "default";
+
+    // ПОИСК ПО НАЗВАНИЮ, БРЕНДУ И КАТЕГОРИИ
+
+    let filteredProducts = products.filter(product => {
+        const searchableText = `
+            ${product.brand}
+            ${product.name}
+            ${product.category}
+        `.toLowerCase();
+
+        return searchableText.includes(searchQuery);
+    });
+
+    // СОРТИРОВКА ПО ЦЕНЕ
+
+    if (sortOrder === "ascending") {
+        filteredProducts.sort((a, b) => {
+            if (a.price == null) return 1;
+            if (b.price == null) return -1;
+
+            return a.price - b.price;
+        });
+    }
+
+    if (sortOrder === "descending") {
+        filteredProducts.sort((a, b) => {
+            if (a.price == null) return 1;
+            if (b.price == null) return -1;
+
+            return b.price - a.price;
+        });
+    }
+
+    // ЕСЛИ НИЧЕГО НЕ НАЙДЕНО
+
+    if (filteredProducts.length === 0) {
+        productsList.innerHTML = `
+            <p class="catalog-no-results">
+                ПО ВАШЕМУ ЗАПРОСУ НИЧЕГО НЕ НАЙДЕНО
+            </p>
+        `;
+        return;
+    }
+
+    // ВЫВОД КАРТОЧЕК
+
+    productsList.innerHTML = filteredProducts.map((product, index) => {
         const priceLabel = product.price === null
             ? "ЦЕНА УТОЧНЯЕТСЯ"
             : `${product.price.toLocaleString("ru-RU")} ₽`;
 
         return `
             <div class="product-card">
+
                 <div class="product-image">
                     <img
                         class="product-photo"
@@ -282,10 +345,13 @@ if (productsList) {
 
                 <div class="product-info">
                     <p class="product-category">${product.category}</p>
+
                     <h3>${product.brand} ${product.name}</h3>
 
                     <div class="product-bottom">
-                        <span class="product-price">${priceLabel}</span>
+                        <span class="product-price">
+                            ${priceLabel}
+                        </span>
 
                         <button
                             class="product-button"
@@ -295,10 +361,27 @@ if (productsList) {
                         </button>
                     </div>
                 </div>
+
             </div>
         `;
     }).join("");
 }
+
+// ПОИСК ПРИ ВВОДЕ КАЖДОЙ БУКВЫ
+
+if (productSearch) {
+    productSearch.addEventListener("input", renderProducts);
+}
+
+// СОРТИРОВКА ПРИ ВЫБОРЕ ВАРИАНТА
+
+if (productSort) {
+    productSort.addEventListener("change", renderProducts);
+}
+
+// ПЕРВОНАЧАЛЬНЫЙ ВЫВОД КАТАЛОГА
+
+renderProducts();
 
 
 // ОТКРЫТИЕ КАРТОЧКИ ТОВАРА И РАБОТА КОРЗИНЫ

@@ -2063,3 +2063,93 @@ html.show-site-loader .site-loader {
         margin-left: auto;
     }
 }
+
+
+/* =================================
+   ПОИСК И СОРТИРОВКА BIG GANG
+================================= */
+
+.catalog-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto 35px;
+}
+
+/* ПОЛЕ ПОИСКА */
+
+#product-search {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 18px;
+
+    color: #ffffff;
+    background: #111111;
+
+    border: 1px solid #333333;
+    outline: none;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+#product-search::placeholder {
+    color: #777777;
+}
+
+#product-search:focus {
+    border-color: #ff0033;
+    box-shadow: 0 0 12px rgba(255, 0, 51, 0.15);
+}
+
+/* ВЫБОР СОРТИРОВКИ */
+
+#product-sort {
+    width: 230px;
+    height: 48px;
+    padding: 0 14px;
+
+    color: #ffffff;
+    background: #111111;
+
+    border: 1px solid #333333;
+    outline: none;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#product-sort:focus,
+#product-sort:hover {
+    border-color: #ff0033;
+}
+
+#product-sort option {
+    color: #ffffff;
+    background: #111111;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 600px) {
+    .catalog-controls {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #product-search,
+    #product-sort {
+        width: 100%;
+        flex: none;
+    }
+}
+
