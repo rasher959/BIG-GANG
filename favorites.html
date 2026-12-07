@@ -33,10 +33,6 @@
 
     <!-- ШАПКА -->
 
-    <div class="transition-screen">
-    <div class="transition-logo">BIG GANG</div>
-</div>
-
     <header class="header">
 
         <a href="index.html" class="logo">
@@ -102,11 +98,62 @@
 
         </section>
 
+       
+<!-- ОКНО ПОДРОБНОЙ КАРТОЧКИ ТОВАРА -->
+
+<div class="product-modal" id="product-modal" hidden>
+    <div class="product-modal-overlay" data-close-modal></div>
+
+    <div class="product-modal-content">
+        <button class="modal-close" data-close-modal>×</button>
+
+        <div class="modal-image-wrap">
+            <img id="modal-image" src="" alt="Фото товара">
+        </div>
+
+        <div class="modal-details">
+            <p id="modal-category" class="product-category"></p>
+
+            <h2 id="modal-title"></h2>
+
+            <p id="modal-price" class="modal-price"></p>
+
+            <button
+                type="button"
+                id="modal-favorite-button"
+                class="modal-favorite-button"
+                aria-label="Добавить в избранное"
+                aria-pressed="false"
+            >
+                <span class="modal-favorite-icon">♡</span>
+                <span class="modal-favorite-label">В ИЗБРАННОЕ</span>
+            </button>
+
+            <p class="size-heading">ВЫБЕРИТЕ РАЗМЕР</p>
+
+            <div class="size-options" id="size-options">
+                <button type="button" data-size="XS">XS</button>
+                <button type="button" data-size="S">S</button>
+                <button type="button" data-size="M">M</button>
+                <button type="button" data-size="L">L</button>
+                <button type="button" data-size="XL">XL</button>
+            </div>
+
+            <button id="add-to-cart-button" class="add-to-cart-button">
+                ДОБАВИТЬ В КОРЗИНУ
+            </button>
+
+            <p id="modal-message" class="modal-message"></p>
+        </div>
+    </div>
+</div>
+
+
     </main>
 
     <script src="loading.js"></script>
     <script src="notifications.js"></script>
-    <script src="favorites.js?v=2"></script>
+    <script src="favorites.js?v=3"></script>
 
 </body>
 </html>
