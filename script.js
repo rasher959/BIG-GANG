@@ -675,7 +675,7 @@ const authPasswordInput = document.querySelector("#auth-password");
 
 const authMessage = document.querySelector("#auth-message");
 const authSubmitButton = document.querySelector("#auth-submit");
-const authSwitchButton = document.querySelector("#auth-switch-button");
+
 
 let authMode = "login";
 
@@ -836,14 +836,6 @@ authLoginButton.addEventListener("click", () => {
 authRegisterButton.addEventListener("click", () => {
     closeProfileDropdown();
     openAuthModal("register");
-});
-
-// ПЕРЕКЛЮЧЕНИЕ МЕЖДУ ВХОДОМ И РЕГИСТРАЦИЕЙ
-
-authSwitchButton.addEventListener("click", () => {
-    openAuthModal(
-        authMode === "login" ? "register" : "login"
-    );
 });
 
 // ЗАКРЫТИЕ ПО КРЕСТИКУ И ФОНУ
