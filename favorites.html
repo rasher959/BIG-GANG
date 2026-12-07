@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Избранное | BIG GANG</title>
+
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+    <!-- ЭКРАН ЗАГРУЗКИ -->
+
+    <div class="site-loader" id="site-loader">
+        <div class="site-loader-content">
+            <div class="site-loader-logo">BIG GANG</div>
+
+            <div class="site-loader-bar">
+                <span></span>
+            </div>
+
+            <p>LOADING EXPERIENCE</p>
+        </div>
+    </div>
+
+    <div class="transition-screen">
+        <div class="transition-logo">BIG GANG</div>
+    </div>
+
+    <!-- ШАПКА -->
+
+    <div class="transition-screen">
+    <div class="transition-logo">BIG GANG</div>
+</div>
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            BIG GANG<span>®</span>
+        </a>
+
+        <nav class="navigation">
+
+            <a href="index.html#catalog">КАТАЛОГ</a>
+
+            <a href="favorites.html">ИЗБРАННОЕ</a>
+
+            <a href="cart.html">КОРЗИНА</a>
+
+        </nav>
+
+        <div class="header-label">STREETWEAR / 2026</div>
+
+    </header>
+
+    <!-- СТРАНИЦА ИЗБРАННОГО -->
+
+    <main class="cart-page">
+
+        <section id="favorites" class="cart-page-section">
+
+            <div class="cart-heading">
+
+                <p class="section-subtitle">
+                    YOUR SAVED STYLE
+                </p>
+
+                <h2>ИЗБРАННОЕ</h2>
+
+                <p class="section-description">
+                    ТВОИ ЛЮБИМЫЕ ВЕЩИ. ВСЁ В ОДНОМ МЕСТЕ.
+                </p>
+
+            </div>
+
+            <!-- ПУСТОЕ ИЗБРАННОЕ -->
+
+            <div class="favorites-empty" id="favorites-empty">
+
+                <div class="favorites-empty-icon">♡</div>
+
+                <h3>ЗДЕСЬ ПОКА ПУСТО</h3>
+
+                <p>
+                    НАЖМИ НА СЕРДЕЧКО В КАРТОЧКЕ ТОВАРА,
+                    ЧТОБЫ СОХРАНИТЬ ЕГО.
+                </p>
+
+                <a href="index.html#catalog">
+                    В КАТАЛОГ ↗
+                </a>
+
+            </div>
+
+            <!-- СОХРАНЁННЫЕ ТОВАРЫ -->
+
+            <div class="catalog-grid" id="favorites-list"></div>
+
+        </section>
+
+    </main>
+
+    <script src="loading.js"></script>
+    <script src="notifications.js"></script>
+    <script src="favorites.js?v=2"></script>
+
+</body>
+</html>

@@ -48,6 +48,8 @@
     <nav class="navigation">
     <a href="#catalog">КАТАЛОГ</a>
 
+    <a href="favorites.html">ИЗБРАННОЕ</a>
+
     <a href="cart.html">
     КОРЗИНА
     <span class="cart-count" id="cart-count">0</span>
@@ -151,6 +153,7 @@
 </section>
 
 
+</section>
 
 <section id="cart">
     <div class="cart-heading">
@@ -190,6 +193,19 @@
             <h2 id="modal-title"></h2>
 
             <p id="modal-price" class="modal-price"></p>
+
+            <!-- КНОПКА ИЗБРАННОГО -->
+
+<button
+    type="button"
+    id="modal-favorite-button"
+    class="modal-favorite-button"
+    aria-label="Добавить в избранное"
+    aria-pressed="false"
+>
+    <span class="modal-favorite-icon">♡</span>
+    <span class="modal-favorite-label">В ИЗБРАННОЕ</span>
+</button>
 
             <p class="size-heading">ВЫБЕРИТЕ РАЗМЕР</p>
 
@@ -326,7 +342,7 @@
 
 <script src="loading.js"></script>
 <script src="notifications.js"></script>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 
 </body>
 </html>

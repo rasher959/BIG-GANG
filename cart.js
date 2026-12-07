@@ -257,7 +257,7 @@ function showPageTransition() {
 document.addEventListener("click", event => {
 
     const link = event.target.closest(
-        'a[href="index.html"], a[href^="index.html#"]'
+    'a[href="index.html"], a[href^="index.html#"], a[href="favorites.html"]'
     );
 
     if (!link) return;

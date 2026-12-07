@@ -34,6 +34,20 @@ navigationLinks.forEach(link => {
 
             return;
         }
+         
+        // ПЕРЕХОД НА СТРАНИЦУ ИЗБРАННОГО
+
+if (href === "favorites.html") {
+    event.preventDefault();
+
+    showTransition();
+
+    setTimeout(() => {
+        window.location.href = href;
+    }, 1500);
+
+    return;
+}
 
         // ОБЫЧНЫЕ ПЕРЕХОДЫ МЕЖДУ РАЗДЕЛАМИ
         if (!href || !href.startsWith("#")) {
@@ -265,6 +279,71 @@ const productsList = document.querySelector("#products-list");
 const productSearch = document.querySelector("#product-search");
 const productSort = document.querySelector("#product-sort");
 
+// =================================
+// СОХРАНЕНИЕ ИЗБРАННОГО
+// =================================
+
+const FAVORITES_STORAGE_KEY = "bigGangFavorites";
+
+let favoriteIds = [];
+
+try {
+    const savedFavorites = JSON.parse(
+        localStorage.getItem(FAVORITES_STORAGE_KEY) || "[]"
+    );
+
+    if (Array.isArray(savedFavorites)) {
+        favoriteIds = savedFavorites
+            .map(Number)
+            .filter(Number.isFinite);
+    }
+} catch (error) {
+    favoriteIds = [];
+}
+
+// ПРОВЕРКА: ЕСТЬ ЛИ ТОВАР В ИЗБРАННОМ
+
+function isFavorite(productId) {
+    return favoriteIds.includes(Number(productId));
+}
+
+// СОХРАНЕНИЕ ИЗБРАННОГО
+
+function saveFavorites() {
+    localStorage.setItem(
+        FAVORITES_STORAGE_KEY,
+        JSON.stringify(favoriteIds)
+    );
+}
+
+// ОБНОВЛЕНИЕ СЧЁТЧИКА
+
+function updateFavoritesCount() {
+    const counter = document.querySelector("#favorites-count");
+
+    if (counter) {
+        counter.textContent = favoriteIds.length;
+    }
+}
+
+// ДОБАВЛЕНИЕ ИЛИ УДАЛЕНИЕ ТОВАРА
+
+function toggleFavorite(productId) {
+    const id = Number(productId);
+
+    if (isFavorite(id)) {
+        favoriteIds = favoriteIds.filter(item => item !== id);
+    } else {
+        favoriteIds.push(id);
+    }
+
+    saveFavorites();
+    updateFavoritesCount();
+
+    renderProducts();
+    renderFavorites();
+}
+
 // ОТОБРАЖЕНИЕ ТОВАРОВ
 
 function renderProducts() {
@@ -341,6 +420,7 @@ function renderProducts() {
                     <span class="product-number">
                         ${String(index + 1).padStart(2, "0")}
                     </span>
+                  
                 </div>
 
                 <div class="product-info">
@@ -384,6 +464,135 @@ if (productSort) {
 renderProducts();
 
 
+// =================================
+// ОТОБРАЖЕНИЕ ИЗБРАННОГО
+// =================================
+
+const favoritesList = document.querySelector("#favorites-list");
+const favoritesEmpty = document.querySelector("#favorites-empty");
+
+// ВЫВОД СОХРАНЁННЫХ ТОВАРОВ
+
+function renderFavorites() {
+
+    if (!favoritesList || !favoritesEmpty) return;
+
+    const favoriteProducts = products.filter(product =>
+        isFavorite(product.id)
+    );
+
+    favoritesEmpty.hidden = favoriteProducts.length > 0;
+
+    if (favoriteProducts.length === 0) {
+        favoritesList.innerHTML = "";
+        return;
+    }
+
+    favoritesList.innerHTML = favoriteProducts.map((product, index) => {
+
+        const priceLabel = product.price === null
+            ? "ЦЕНА УТОЧНЯЕТСЯ"
+            : `${product.price.toLocaleString("ru-RU")} ₽`;
+
+        return `
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    <img
+                        class="product-photo"
+                        src="${product.image}"
+                        alt="${product.brand} ${product.name}"
+                    >
+
+                    <button
+                        type="button"
+                        class="favorite-button active"
+                        data-favorite-id="${product.id}"
+                        aria-label="Убрать из избранного"
+                        aria-pressed="true"
+                    >
+                        ♥
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <p class="product-category">
+                        ${product.category}
+                    </p>
+
+                    <h3>${product.brand} ${product.name}</h3>
+
+                    <div class="product-bottom">
+
+                        <span class="product-price">
+                            ${priceLabel}
+                        </span>
+
+                        <button
+                            class="product-button"
+                            data-product-id="${product.id}"
+                        >
+                            СМОТРЕТЬ →
+                        </button>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="favorite-remove"
+                        data-favorite-id="${product.id}"
+                    >
+                        УБРАТЬ ИЗ ИЗБРАННОГО
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    }).join("");
+}
+
+// НАЖАТИЯ В РАЗДЕЛЕ ИЗБРАННОГО
+
+if (favoritesList) {
+    favoritesList.addEventListener("click", event => {
+
+        const favoriteButton = event.target.closest(".favorite-button");
+        const removeButton = event.target.closest(".favorite-remove");
+
+        if (favoriteButton || removeButton) {
+            const button = favoriteButton || removeButton;
+
+            toggleFavorite(Number(button.dataset.favoriteId));
+            return;
+        }
+
+        const card = event.target.closest(".product-card");
+
+        if (!card) return;
+
+        const productButton = card.querySelector(".product-button");
+
+        if (!productButton) return;
+
+        const productId = Number(productButton.dataset.productId);
+        const product = products.find(item => item.id === productId);
+
+        if (product) {
+            openProduct(product);
+        }
+    });
+}
+
+// ОБНОВЛЯЕМ ИЗБРАННОЕ ПРИ ЗАГРУЗКЕ
+
+updateFavoritesCount();
+renderFavorites();
+
+
 // ОТКРЫТИЕ КАРТОЧКИ ТОВАРА И РАБОТА КОРЗИНЫ
 
 const productModal = document.querySelector("#product-modal");
@@ -393,6 +602,12 @@ const modalTitle = document.querySelector("#modal-title");
 const modalPrice = document.querySelector("#modal-price");
 const sizeOptions = document.querySelector("#size-options");
 const addToCartButton = document.querySelector("#add-to-cart-button");
+
+// СЕРДЕЧКО В ОКНЕ ТОВАРА
+
+const modalFavoriteButton = document.querySelector("#modal-favorite-button");
+const modalFavoriteIcon = document.querySelector(".modal-favorite-icon");
+const modalFavoriteLabel = document.querySelector(".modal-favorite-label");
 const modalMessage = document.querySelector("#modal-message");
 
 const cartContainer = document.querySelector("#cart-items");
@@ -446,6 +661,7 @@ function openProduct(product) {
     modalPrice.textContent = formatPrice(product.price);
 
     modalMessage.textContent = "";
+    updateModalFavoriteButton();
 
     sizeOptions.querySelectorAll("button").forEach(button => {
         button.classList.remove("selected");
@@ -461,10 +677,59 @@ function closeProductModal() {
     document.body.style.overflow = "";
 }
 
+// ОБНОВЛЕНИЕ СЕРДЕЧКА
 
-// ОТКРЫТИЕ ТОВАРА ПРИ НАЖАТИИ НА ЛЮБУЮ ЧАСТЬ КАРТОЧКИ
+function updateModalFavoriteButton() {
+    if (!activeProduct) return;
+
+    const saved = isFavorite(activeProduct.id);
+
+    modalFavoriteButton.classList.toggle("active", saved);
+
+    modalFavoriteButton.setAttribute(
+        "aria-pressed",
+        String(saved)
+    );
+
+    modalFavoriteButton.setAttribute(
+        "aria-label",
+        saved ? "Убрать из избранного" : "Добавить в избранное"
+    );
+
+    modalFavoriteIcon.textContent = saved ? "♥" : "♡";
+
+    modalFavoriteLabel.textContent = saved
+        ? "В ИЗБРАННОМ"
+        : "В ИЗБРАННОЕ";
+}
+
+// НАЖАТИЕ НА СЕРДЕЧКО
+
+modalFavoriteButton.addEventListener("click", () => {
+    if (!activeProduct) return;
+
+    toggleFavorite(activeProduct.id);
+
+    updateModalFavoriteButton();
+});
 
 productsList.addEventListener("click", event => {
+
+    // НАЖАТИЕ НА СЕРДЕЧКО
+
+    const favoriteButton = event.target.closest(".favorite-button");
+
+    if (favoriteButton) {
+        event.stopPropagation();
+
+        toggleFavorite(
+            Number(favoriteButton.dataset.favoriteId)
+        );
+
+        return;
+    }
+
+    // ОТКРЫТИЕ КАРТОЧКИ ТОВАРА
 
     const card = event.target.closest(".product-card");
 
@@ -483,6 +748,7 @@ productsList.addEventListener("click", event => {
     }
 
 });
+
 
 
 // ЗАКРЫТИЕ ПО КРЕСТИКУ ИЛИ ФОНУ
