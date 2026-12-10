@@ -315,3 +315,111 @@ document.addEventListener("click", event => {
     }, 1500);
 
 });
+
+// =================================
+// ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ В КОРЗИНЕ
+// =================================
+
+const cartProfileToggle =
+    document.querySelector("#profile-menu-toggle");
+
+const cartProfileDropdown =
+    document.querySelector("#profile-dropdown");
+
+const cartLoginButton =
+    document.querySelector("#auth-login-button");
+
+const cartRegisterButton =
+    document.querySelector("#auth-register-button");
+
+const cartLogoutButton =
+    document.querySelector("#auth-logout-button");
+
+const cartUserName =
+    document.querySelector("#auth-user-name");
+
+// ОБНОВЛЕНИЕ СОСТОЯНИЯ ПРОФИЛЯ
+
+function updateCartProfile() {
+    let user = null;
+
+    try {
+        user = JSON.parse(
+            localStorage.getItem("bigGangCurrentUser") || "null"
+        );
+    } catch (error) {
+        user = null;
+    }
+
+    const isLoggedIn = Boolean(user && user.name);
+
+    cartLoginButton.hidden = isLoggedIn;
+    cartRegisterButton.hidden = isLoggedIn;
+    cartUserName.hidden = !isLoggedIn;
+    cartLogoutButton.hidden = !isLoggedIn;
+
+    if (isLoggedIn) {
+        cartUserName.textContent = "ПРИВЕТ, " + user.name;
+    }
+}
+
+// ОТКРЫТИЕ МЕНЮ
+
+cartProfileToggle.addEventListener("click", () => {
+    const isOpening = cartProfileDropdown.hidden;
+
+    cartProfileDropdown.hidden = !isOpening;
+
+    cartProfileToggle.setAttribute(
+        "aria-expanded",
+        String(isOpening)
+    );
+});
+
+// ЗАКРЫТИЕ ПРИ НАЖАТИИ ВНЕ МЕНЮ
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".profile-menu")) {
+        cartProfileDropdown.hidden = true;
+
+        cartProfileToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+    }
+});
+
+// ВХОД В АККАУНТ
+
+cartLoginButton.addEventListener("click", () => {
+    window.location.href =
+        "index.html?auth=login&return=cart-profile";
+});
+
+// РЕГИСТРАЦИЯ
+
+cartRegisterButton.addEventListener("click", () => {
+    window.location.href =
+        "index.html?auth=login&mode=register&return=cart-profile";
+});
+
+// ВЫХОД ИЗ АККАУНТА
+
+cartLogoutButton.addEventListener("click", () => {
+    localStorage.removeItem("bigGangCurrentUser");
+
+    cartProfileDropdown.hidden = true;
+
+    cartProfileToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    updateCartProfile();
+
+    showNotification("ВЫ ВЫШЛИ ИЗ АККАУНТА");
+});
+
+// ПРОВЕРКА ПРИ ЗАГРУЗКЕ
+
+updateCartProfile();

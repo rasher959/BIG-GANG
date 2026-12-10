@@ -1231,15 +1231,24 @@ function returnToCartAfterAuth() {
 
     const returnPage = params.get("return");
 
+    // ОФОРМЛЕНИЕ ЗАКАЗА
     if (returnPage === "cart") {
         window.location.href = "cart.html?checkout=1";
         return;
     }
 
+    // ОБЫЧНЫЙ ВХОД ЧЕРЕЗ ПРОФИЛЬ В КОРЗИНЕ
+    if (returnPage === "cart-profile") {
+        window.location.href = "cart.html";
+        return;
+    }
+
+    // ВХОД ИЗ ИЗБРАННОГО
     if (returnPage === "favorites") {
         window.location.href = "favorites.html";
     }
 }
+
 
 // РЕГИСТРАЦИЯ И ВХОД
 
