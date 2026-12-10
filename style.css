@@ -974,6 +974,21 @@ p {
     color: #777;
 }
 
+/* ПРЕДУПРЕЖДЕНИЕ О ДЕМО-КАРТЕ */
+
+.checkout-demo-note {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+
+    color: #ff667f;
+    background: rgba(255, 0, 51, 0.07);
+    border-left: 2px solid #ff0033;
+
+    font-size: 10px;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+}
+
 .checkout-submit {
     width: 100%;
     margin-top: 25px;
@@ -1812,6 +1827,39 @@ html.show-site-loader .site-loader {
 
 .auth-switch:hover {
     color: #ff0033;
+}
+
+/* КНОПКА ПЕРЕКЛЮЧЕНИЯ ВХОДА И РЕГИСТРАЦИИ */
+
+.auth-switch-button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px 16px;
+
+    background: transparent;
+    border: 1px solid rgba(255, 0, 51, 0.45);
+
+    color: #eee;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.auth-switch-button:hover {
+    background: rgba(255, 0, 51, 0.1);
+    border-color: #ff0033;
+    color: #fff;
+
+    box-shadow: 0 0 18px rgba(255, 0, 51, 0.2);
+    transform: translateY(-2px);
+}
+
+.auth-switch-button:focus-visible {
+    outline: 2px solid #ff0033;
+    outline-offset: 3px;
 }
 
 .auth-message {

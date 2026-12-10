@@ -177,6 +177,25 @@ const finishOrderButton =
 checkoutButton.addEventListener("click", () => {
     if (cartItems.length === 0) return;
 
+    let currentUser = null;
+
+    try {
+        currentUser = JSON.parse(
+            localStorage.getItem("bigGangCurrentUser") || "null"
+        );
+    } catch (error) {
+        currentUser = null;
+    }
+
+    // ЕСЛИ ПОЛЬЗОВАТЕЛЬ НЕ ВОШЁЛ В АККАУНТ
+
+    if (!currentUser || !currentUser.email) {
+    window.location.href = "index.html?auth=login&return=cart";
+        return;
+    }
+
+    // ЕСЛИ ПОЛЬЗОВАТЕЛЬ УЖЕ АВТОРИЗОВАН
+
     checkoutFormWrapper.hidden = false;
     checkoutSuccess.hidden = true;
 
@@ -243,6 +262,29 @@ finishOrderButton.addEventListener("click", () => {
 // ПЕРВОНАЧАЛЬНАЯ ЗАГРУЗКА
 
 renderCart();
+
+// АВТОМАТИЧЕСКОЕ ОТКРЫТИЕ ОФОРМЛЕНИЯ ПОСЛЕ ВХОДА
+
+const checkoutParams = new URLSearchParams(
+    window.location.search
+);
+
+if (checkoutParams.get("checkout") === "1") {
+    // Убираем параметр из адреса, чтобы форма не открывалась повторно
+    window.history.replaceState(
+        {},
+        "",
+        window.location.pathname
+    );
+
+    if (cartItems.length > 0) {
+        checkoutFormWrapper.hidden = false;
+        checkoutSuccess.hidden = true;
+
+        checkoutModal.hidden = false;
+        document.body.style.overflow = "hidden";
+    }
+}
 
 
 // ПЕРЕХОД ИЗ КОРЗИНЫ В КАТАЛОГ С АНИМАЦИЕЙ

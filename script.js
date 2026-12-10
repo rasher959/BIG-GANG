@@ -1024,6 +1024,7 @@ const authPasswordInput = document.querySelector("#auth-password");
 
 const authMessage = document.querySelector("#auth-message");
 const authSubmitButton = document.querySelector("#auth-submit");
+const authSwitchButton = document.querySelector("#auth-switch-button");
 
 
 let authMode = "login";
@@ -1125,6 +1126,9 @@ function openAuthModal(mode) {
 
     authNameField.hidden = !isRegister;
     authNameInput.required = isRegister;
+    authSwitchButton.textContent = isRegister
+    ? "УЖЕ ЕСТЬ АККАУНТ? ВОЙТИ"
+    : "НЕТ АККАУНТА? ЗАРЕГИСТРИРОВАТЬСЯ";
 }
 
 // ЗАКРЫТИЕ ОКНА АВТОРИЗАЦИИ
@@ -1187,6 +1191,14 @@ authRegisterButton.addEventListener("click", () => {
     openAuthModal("register");
 });
 
+// ПЕРЕКЛЮЧЕНИЕ МЕЖДУ ВХОДОМ И РЕГИСТРАЦИЕЙ
+
+authSwitchButton.addEventListener("click", () => {
+    openAuthModal(
+        authMode === "login" ? "register" : "login"
+    );
+});
+
 // ЗАКРЫТИЕ ПО КРЕСТИКУ И ФОНУ
 
 document.querySelectorAll("[data-close-auth]").forEach(button => {
@@ -1209,6 +1221,25 @@ document.addEventListener("keydown", event => {
         closeProfileDropdown();
     }
 });
+
+// ВОЗВРАТ НА НУЖНУЮ СТРАНИЦУ ПОСЛЕ АВТОРИЗАЦИИ
+
+function returnToCartAfterAuth() {
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const returnPage = params.get("return");
+
+    if (returnPage === "cart") {
+        window.location.href = "cart.html?checkout=1";
+        return;
+    }
+
+    if (returnPage === "favorites") {
+        window.location.href = "favorites.html";
+    }
+}
 
 // РЕГИСТРАЦИЯ И ВХОД
 
@@ -1282,6 +1313,7 @@ authForm.addEventListener("submit", async event => {
             closeAuthModal();
 
             showNotification("АККАУНТ УСПЕШНО СОЗДАН");
+            returnToCartAfterAuth();
 
             return;
         }
@@ -1319,6 +1351,7 @@ authForm.addEventListener("submit", async event => {
         closeAuthModal();
 
         showNotification("ВЫ УСПЕШНО ВОШЛИ В АККАУНТ");
+        returnToCartAfterAuth();
 
     } catch (error) {
         console.error("Ошибка авторизации:", error);
@@ -1344,3 +1377,19 @@ authLogoutButton.addEventListener("click", () => {
 // ПРОВЕРКА СОХРАНЁННОГО АККАУНТА ПРИ ЗАГРУЗКЕ
 
 updateAuthHeader();
+
+// АВТОМАТИЧЕСКОЕ ОТКРЫТИЕ ОКНА ВХОДА
+
+const authPageParams = new URLSearchParams(
+    window.location.search
+);
+
+if (authPageParams.get("auth") === "login") {
+
+    const requestedMode =
+        authPageParams.get("mode") === "register"
+            ? "register"
+            : "login";
+
+    openAuthModal(requestedMode);
+}

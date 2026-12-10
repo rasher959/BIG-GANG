@@ -53,6 +53,45 @@
 
     </header>
 
+    <!-- ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ -->
+
+<div class="profile-menu">
+
+    <button
+        type="button"
+        class="profile-button"
+        id="profile-menu-toggle"
+        aria-label="Открыть профиль"
+        aria-expanded="false"
+    >
+        <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M5 20C5 16.5 8 14 12 14C16 14 19 16.5 19 20"/>
+        </svg>
+    </button>
+
+    <div class="profile-dropdown" id="profile-dropdown" hidden>
+
+        <p class="profile-dropdown-title">BIG GANG / ACCOUNT</p>
+
+        <button type="button" id="auth-login-button">
+            ВОЙТИ
+        </button>
+
+        <button type="button" id="auth-register-button">
+            РЕГИСТРАЦИЯ
+        </button>
+
+        <span id="auth-user-name" hidden></span>
+
+        <button type="button" id="auth-logout-button" hidden>
+            ВЫЙТИ ИЗ АККАУНТА
+        </button>
+
+    </div>
+
+</div>
+
     <!-- СТРАНИЦА ИЗБРАННОГО -->
 
     <main class="cart-page">

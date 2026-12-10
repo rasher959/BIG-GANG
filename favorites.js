@@ -464,3 +464,109 @@ if (modalFavoriteButton) {
         renderFavorites();
     });
 }
+
+
+// =================================
+// ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ В ИЗБРАННОМ
+// =================================
+
+const favoritesProfileToggle =
+    document.querySelector("#profile-menu-toggle");
+
+const favoritesProfileDropdown =
+    document.querySelector("#profile-dropdown");
+
+const favoritesLoginButton =
+    document.querySelector("#auth-login-button");
+
+const favoritesRegisterButton =
+    document.querySelector("#auth-register-button");
+
+const favoritesLogoutButton =
+    document.querySelector("#auth-logout-button");
+
+const favoritesUserName =
+    document.querySelector("#auth-user-name");
+
+// ОБНОВЛЕНИЕ СОСТОЯНИЯ ПРОФИЛЯ
+
+function updateFavoritesProfile() {
+    let user = null;
+
+    try {
+        user = JSON.parse(
+            localStorage.getItem("bigGangCurrentUser") || "null"
+        );
+    } catch (error) {
+        user = null;
+    }
+
+    const isLoggedIn = Boolean(user && user.name);
+
+    favoritesLoginButton.hidden = isLoggedIn;
+    favoritesRegisterButton.hidden = isLoggedIn;
+    favoritesUserName.hidden = !isLoggedIn;
+    favoritesLogoutButton.hidden = !isLoggedIn;
+
+    if (isLoggedIn) {
+        favoritesUserName.textContent = "ПРИВЕТ, " + user.name;
+    }
+}
+
+// ОТКРЫТИЕ МЕНЮ ПРОФИЛЯ
+
+favoritesProfileToggle.addEventListener("click", () => {
+    const isOpening = favoritesProfileDropdown.hidden;
+
+    favoritesProfileDropdown.hidden = !isOpening;
+
+    favoritesProfileToggle.setAttribute(
+        "aria-expanded",
+        String(isOpening)
+    );
+});
+
+// ЗАКРЫТИЕ МЕНЮ ПРИ НАЖАТИИ ВНЕ НЕГО
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".profile-menu")) {
+        favoritesProfileDropdown.hidden = true;
+
+        favoritesProfileToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+    }
+});
+
+// ПЕРЕХОД КО ВХОДУ И РЕГИСТРАЦИИ
+
+favoritesLoginButton.addEventListener("click", () => {
+    window.location.href = "index.html?auth=login&return=favorites";
+});
+
+favoritesRegisterButton.addEventListener("click", () => {
+    window.location.href =
+        "index.html?auth=login&mode=register&return=favorites";
+});
+
+// ВЫХОД ИЗ АККАУНТА
+
+favoritesLogoutButton.addEventListener("click", () => {
+    localStorage.removeItem("bigGangCurrentUser");
+
+    favoritesProfileDropdown.hidden = true;
+
+    favoritesProfileToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    updateFavoritesProfile();
+
+    showNotification("ВЫ ВЫШЛИ ИЗ АККАУНТА");
+});
+
+// ПРОВЕРКА ПРИ ЗАГРУЗКЕ
+
+updateFavoritesProfile();

@@ -102,23 +102,35 @@
 
             <form id="checkout-form">
 
-                <label for="customer-name">ВАШЕ ИМЯ</label>
-                <input type="text" id="customer-name"
-                    placeholder="Введите имя" required>
+               <label for="customer-address">АДРЕС ДОСТАВКИ</label>
+<input
+    type="text"
+    id="customer-address"
+    placeholder="Город, улица, дом, квартира"
+    required
+>
 
-                <label for="customer-phone">НОМЕР ТЕЛЕФОНА</label>
-                <input type="tel" id="customer-phone"
-                    placeholder="+7 (999) 123-45-67" required>
+<label for="customer-card">ДЕМО-НОМЕР КАРТЫ</label>
+<input
+    type="text"
+    id="customer-card"
+    placeholder="0000 0000 0000 0000"
+    inputmode="numeric"
+    maxlength="19"
+    pattern="[0-9]{4} ?[0-9]{4} ?[0-9]{4} ?[0-9]{4}"
+    autocomplete="off"
+    required
+>
 
-                <label for="customer-address">АДРЕС ДОСТАВКИ</label>
-                <input type="text" id="customer-address"
-                    placeholder="Город, улица, дом" required>
+    <p class="checkout-demo-note">
+    ДЕМОНСТРАЦИОННОЕ ПОЛЕ. 
+    </p>
 
-                <button type="submit" class="checkout-submit">
-                    ПОДТВЕРДИТЬ ЗАКАЗ
-                </button>
+    <button type="submit" class="checkout-submit">
+       ПОДТВЕРДИТЬ ЗАКАЗ
+    </button>
 
-            </form>
+ </form>
         </div>
 
         <div id="checkout-success" hidden>
